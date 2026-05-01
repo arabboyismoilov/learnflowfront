@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { studentApi, type Group } from '@/api/student';
-import { Users, BookOpen, Search, Loader2, ChevronRight } from 'lucide-react';
+import { Users, Search, Loader2 } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -13,7 +13,7 @@ import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
 import DashboardLayout from '@/components/layouts/DashboardLayout';
 import { studentNavItems } from './navItems';
-import { Button } from '@/components/ui/button';
+
 import { Badge } from '@/components/ui/badge';
 
 export default function MyGroups() {

@@ -11,11 +11,9 @@ import {
   Trash2,
   ListTodo,
   Clock,
-  Target,
   LayoutDashboard,
   BookOpen,
   ClipboardList,
-  BarChart3,
   Users
 } from 'lucide-react';
 import {
@@ -45,7 +43,7 @@ import {
 import { toast } from 'sonner';
 import TestForm from './components/TestForm';
 import TestAssignForm from './components/TestAssignForm';
-import type { Test, Subject } from '@/types';
+import type { Test } from '@/types';
 import { Link } from 'react-router-dom';
 
 const teacherNavItems = [

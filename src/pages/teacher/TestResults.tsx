@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { teacherService } from '@/api/teacher';
 import DashboardLayout from '@/components/layouts/DashboardLayout';
 import { cn } from '@/lib/utils';
@@ -13,7 +13,6 @@ import {
   RefreshCw,
   CheckCircle2,
   Clock,
-  User as UserIcon,
   AlertCircle,
   BarChart3,
   Download,
@@ -31,7 +30,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { toast } from 'sonner';
+
 import {
   Select,
   SelectContent,
@@ -78,7 +77,7 @@ export default function TestResults() {
   });
 
   // Fetch sync status
-  const { data: syncStatus, isLoading: isLoadingSyncStatus } = useQuery({
+  const { data: syncStatus } = useQuery({
     queryKey: ['assignment-sync-status', numericAssignmentId],
     queryFn: () => teacherService.getAssignmentSyncStatus(numericAssignmentId),
     enabled: !!numericAssignmentId,

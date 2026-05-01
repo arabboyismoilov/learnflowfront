@@ -3,9 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { adminService } from '@/api/admin';
 import { 
   Users, 
-  X, 
   Search,
-  Loader2,
   Trash2
 } from 'lucide-react';
 import {
@@ -25,7 +23,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
-import type { User, Group } from '@/types';
+import type { Group } from '@/types';
 
 interface GroupTeachersListProps {
   group: Group;
