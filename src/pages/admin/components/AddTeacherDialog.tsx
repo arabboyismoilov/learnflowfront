@@ -5,8 +5,7 @@ import {
   UserPlus,
   Search,
   Loader2,
-  Check,
-  User as UserIcon
+  Check
 } from 'lucide-react';
 import {
   Table,
@@ -25,7 +24,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
-import type { User, Group } from '@/types';
+import type { Group } from '@/types';
 
 interface AddTeacherDialogProps {
   group: Group;

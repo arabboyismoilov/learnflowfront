@@ -24,7 +24,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
-import type { User, Group } from '@/types';
+import type { Group } from '@/types';
 
 interface AddStudentDialogProps {
   group: Group;
@@ -53,7 +53,7 @@ export default function AddStudentDialog({ group, isOpen, onClose }: AddStudentD
   // Add student mutation
   const addStudentMutation = useMutation({
     mutationFn: (studentId: number) => adminService.addStudentToGroup(group.id, studentId),
-    onSuccess: (_, studentId) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['group-students', group.id] });
       queryClient.invalidateQueries({ queryKey: ['groups'] });
       toast.success('Talaba muvaffaqiyatli qo\'shildi');

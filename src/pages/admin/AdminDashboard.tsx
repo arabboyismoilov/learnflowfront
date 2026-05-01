@@ -1,4 +1,3 @@
-import React from 'react';
 import DashboardLayout from '@/components/layouts/DashboardLayout';
 import { Users, Layers, LayoutDashboard, BookOpen } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';

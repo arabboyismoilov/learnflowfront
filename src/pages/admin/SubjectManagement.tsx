@@ -10,7 +10,6 @@ import {
   Edit2, 
   Trash2,
   ExternalLink,
-  LayoutDashboard,
   Users,
   UserCheck
 } from 'lucide-react';

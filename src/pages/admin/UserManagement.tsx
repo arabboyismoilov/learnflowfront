@@ -48,7 +48,7 @@ import {
 import { toast } from 'sonner';
 import UserForm from './components/UserForm';
 import { Badge } from '@/components/ui/badge';
-import { LayoutDashboard } from 'lucide-react';
+
 import type { User, UserRole } from '@/types';
 
 const adminNavItems = [

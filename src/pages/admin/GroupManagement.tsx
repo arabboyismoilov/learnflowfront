@@ -3,7 +3,6 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { adminService } from '@/api/admin';
 import DashboardLayout from '@/components/layouts/DashboardLayout';
 import {
-  Layers,
   Plus,
   Search,
   MoreVertical,
@@ -46,7 +45,7 @@ import AddStudentDialog from './components/AddStudentDialog';
 import GroupTeachersList from './components/GroupTeachersList';
 import AddTeacherDialog from './components/AddTeacherDialog';
 
-import { LayoutDashboard, Users } from 'lucide-react';
+import { Users } from 'lucide-react';
 import type { Group } from '@/types';
 
 
