@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { studentApi, type StudentAssignmentFull, type AttemptResponse } from '@/api/student';
 import { Loader2, ChevronLeft, ChevronRight, Send, Clock, CheckCircle2, Trophy } from 'lucide-react';
@@ -8,10 +8,8 @@ import { cn } from '@/lib/utils';
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
   DialogTitle,
   DialogDescription,
-  DialogFooter,
 } from "@/components/ui/dialog";
 
 export default function AssignmentTake() {
@@ -133,8 +131,7 @@ export default function AssignmentTake() {
   }
 
   const currentQuestion = assignment.test.questions[currentQuestionIndex];
-  const progress = ((currentQuestionIndex + 1) / assignment.test.questions.length) * 100;
-  const answeredCount = Object.keys(answers).length;
+
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col">

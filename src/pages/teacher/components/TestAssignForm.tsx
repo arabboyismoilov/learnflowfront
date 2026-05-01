@@ -1,5 +1,4 @@
-import React from 'react';
-import { useForm, useWatch } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useQuery } from '@tanstack/react-query';
@@ -80,7 +79,7 @@ export default function TestAssignForm({ onSubmit, isLoading, test }: TestAssign
       <div className="space-y-4">
         <div className="grid gap-2">
           <Label className="text-slate-700 font-bold">Guruh</Label>
-          <Select onValueChange={(val) => setValue('group_id', val)}>
+          <Select onValueChange={(val: string | null) => setValue('group_id', val || '')}>
             <SelectTrigger className="rounded-xl border-slate-200 h-11 bg-slate-50/50 focus:bg-white transition-all">
               <SelectValue placeholder="Guruhni tanlang" />
             </SelectTrigger>
@@ -107,7 +106,7 @@ export default function TestAssignForm({ onSubmit, isLoading, test }: TestAssign
           <Label className="text-slate-700 font-bold flex items-center gap-2">
             <ExternalLink className="w-4 h-4 text-indigo-500" /> Moodle topshiriq (ixtiyoriy)
           </Label>
-          <Select onValueChange={(val) => setValue('moodle_assignment_id', val)}>
+          <Select onValueChange={(val: string | null) => setValue('moodle_assignment_id', val || '')}>
             <SelectTrigger className="rounded-xl border-slate-200 h-11 bg-slate-50/50 focus:bg-white transition-all">
               {isLoadingMoodle ? (
                 <div className="flex items-center gap-2">

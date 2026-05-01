@@ -75,6 +75,7 @@ export interface AttemptResponse {
   status: 'IN_PROGRESS' | 'SUBMITTED';
   total_score: number;
   answers: AttemptAnswer[];
+  is_synced?: boolean;
 }
 
 export interface AttemptSubmit {

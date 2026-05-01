@@ -1,16 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import DashboardLayout from '@/components/layouts/DashboardLayout';
 import { studentNavItems } from './navItems';
-import { FileText, History, Clock, Calendar, Play, Loader2, CheckCircle2 } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { FileText, History, Calendar, Loader2, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { studentApi, type TestAssignmentResponse } from '@/api/student';
+import { studentApi } from '@/api/student';
 import { format } from 'date-fns';
 import { useNavigate } from 'react-router-dom';
-import { Badge } from '@/components/ui/badge';
-
 import { useAuthStore } from '@/store/useAuthStore';
-import { Sparkles, GraduationCap } from 'lucide-react';
 
 export default function StudentPortal() {
   const { user } = useAuthStore();
@@ -29,14 +25,14 @@ export default function StudentPortal() {
         studentApi.getAssignments(),
         studentApi.getSyncedAssignments()
       ]);
-      
+
       const now = new Date();
       const active = assignmentsData.filter(a => {
         const start = new Date(a.start_time);
         const end = new Date(a.end_time);
         return now >= start && now <= end;
       });
-      
+
       setActiveCount(active.length);
       setSyncedResults(syncedData);
     } catch (error) {
@@ -72,7 +68,7 @@ export default function StudentPortal() {
               </p>
             </div>
           </div>
-          <Button 
+          <Button
             onClick={() => navigate('/student/assignments')}
             className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 h-14 rounded-2xl shadow-lg shadow-indigo-100"
           >
@@ -112,7 +108,7 @@ export default function StudentPortal() {
                       </div>
                     </div>
                   </div>
-                  
+
                   <div className="flex items-center gap-8 px-4 py-2 bg-slate-50 rounded-xl border border-slate-100">
                     <div className="text-center">
                       <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Ball</p>

@@ -1,17 +1,9 @@
 import React from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { 
-  LayoutDashboard, 
-  Users, 
-  BookOpen, 
-  FileText, 
-  Settings, 
   LogOut, 
   Menu, 
   X,
-  User as UserIcon,
-  Layers,
-  ClipboardList,
   Bell,
   Trash2,
   Loader2
@@ -21,14 +13,7 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { cn } from '@/lib/utils';
 import { adminService } from '@/api/admin';
 import { toast } from 'sonner';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
 interface NavItem {

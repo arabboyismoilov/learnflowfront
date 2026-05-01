@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { studentApi, type AttemptResponse, type TestAssignmentResponse } from '@/api/student';
-import { History, Search, Loader2, Play, CheckCircle2, Clock, AlertCircle } from 'lucide-react';
+import { History, Search, Loader2, Play, CheckCircle2 } from 'lucide-react';
 import {
   Table,
   TableBody,

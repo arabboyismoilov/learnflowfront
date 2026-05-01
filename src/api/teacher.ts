@@ -1,5 +1,5 @@
 import apiClient from './client';
-import type { Subject, Test, Question, Assignment, User } from '../types';
+import type { Subject, Test, Question, Assignment } from '../types';
 
 export const teacherService = {
   // Subjects

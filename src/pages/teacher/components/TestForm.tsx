@@ -1,9 +1,6 @@
-import React from 'react';
-import { useForm, useWatch } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useQuery } from '@tanstack/react-query';
-import { teacherService } from '@/api/teacher';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -15,7 +12,6 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import type { Test, Subject } from '@/types';
-import { Loader2 } from 'lucide-react';
 
 const testSchema = z.object({
   title: z.string().min(2, { message: "Test nomi kamida 2 ta belgidan iborat bo'lishi kerak" }),
@@ -35,7 +31,6 @@ export default function TestForm({ subjects, initialData, onSubmit, isLoading }:
     register,
     handleSubmit,
     setValue,
-    control,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(testSchema),
@@ -46,10 +41,7 @@ export default function TestForm({ subjects, initialData, onSubmit, isLoading }:
     },
   });
 
-  const selectedSubjectId = useWatch({
-    control,
-    name: 'subject_id',
-  });
+
 
   const handleFormSubmit = (data: any) => {
     const formattedData = {
@@ -69,13 +61,13 @@ export default function TestForm({ subjects, initialData, onSubmit, isLoading }:
           <Input id="title" {...register('title')} placeholder="Masalan: 1-oraliq nazorat" className="rounded-xl border-slate-200" />
           {errors.title && <p className="text-xs text-red-500">{errors.title.message as string}</p>}
         </div>
-        
+
         <div className="grid gap-2">
           <Label htmlFor="subject_id">Fan</Label>
-          <Select 
-            defaultValue={initialData?.subject_id?.toString()} 
+          <Select
+            defaultValue={initialData?.subject_id?.toString()}
             onValueChange={(val) => {
-              setValue('subject_id', val);
+              setValue('subject_id', val || '');
             }}
           >
             <SelectTrigger className="rounded-xl border-slate-200">
@@ -96,10 +88,10 @@ export default function TestForm({ subjects, initialData, onSubmit, isLoading }:
           {errors.duration_minutes && <p className="text-xs text-red-500">{errors.duration_minutes.message as string}</p>}
         </div>
       </div>
-      
+
       <div className="flex justify-end pt-4">
-        <Button 
-          type="submit" 
+        <Button
+          type="submit"
           disabled={isLoading}
           className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl px-8 font-bold"
         >

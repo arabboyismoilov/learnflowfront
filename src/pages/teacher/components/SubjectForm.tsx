@@ -12,7 +12,6 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
 } from '@/components/ui/select';
 import { Loader2, Globe } from 'lucide-react';
 import type { Subject } from '@/types';
@@ -70,7 +69,7 @@ export default function SubjectForm({ initialData, onSubmit, isLoading, isAdmin 
             </Label>
             <Select 
               value={selectedMoodleId} 
-              onValueChange={(val) => setValue('moodle_course_id', val)}
+              onValueChange={(val) => setValue('moodle_course_id', val || '')}
             >
               <SelectTrigger className="rounded-xl border-slate-200 h-11 bg-slate-50/50 focus:bg-white transition-all text-left">
                 {isLoadingCourses ? (
